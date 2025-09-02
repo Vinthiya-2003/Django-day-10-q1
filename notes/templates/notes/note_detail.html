@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ object.title }}</h1>
+  <p class="text-muted">By {{ object.owner.username }} • {{ object.updated_at|date:"M d, Y H:i" }}</p>
+  <div class="mb-3">{{ object.content|linebreaks }}</div>
+
+  {% if request.user == object.owner or request.user.is_superuser %}
+    <a class="btn btn-outline-primary" href="{% url 'notes:note-update' object.pk %}">Edit</a>
+    <a class="btn btn-outline-danger" href="{% url 'notes:note-delete' object.pk %}">Delete</a>
+  {% endif %}
+  <a class="btn btn-secondary" href="{% url 'notes:note-list' %}">Back</a>
+{% endblock %}
